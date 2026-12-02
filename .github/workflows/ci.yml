@@ -96,3 +96,41 @@ jobs:
 
       - name: Build Production Next.js Bundle
         run: npm run build
+
+  docker-smoke:
+    name: Docker Compose Production Smoke Test
+    runs-on: ubuntu-latest
+    needs: [web-app]
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose & Build Container
+        run: |
+          docker compose config -q
+          docker compose build
+          docker compose up -d
+
+      - name: Wait for Healthy Container & Verify HTTP 200
+        run: |
+          for i in $(seq 1 30); do
+            status=$(docker inspect --format='{{.State.Health.Status}}' learn-ai-ml-web 2>/dev/null || echo "starting")
+            if [ "$status" = "healthy" ]; then
+              echo "learn-ai-ml-web is healthy!"
+              break
+            fi
+            if [ "$i" -eq 30 ]; then
+              echo "Timed out waiting for learn-ai-ml-web (last status: $status)"
+              docker compose logs
+              exit 1
+            fi
+            sleep 2
+          done
+          test "$(docker exec learn-ai-ml-web whoami)" = "nextjs"
+          for path in "/" "/roadmap" "/architecture" "/fine-tuning" "/cloud" "/portfolio" "/images/handbook/figure-3-cross-cloud-map.png"; do
+            curl -fsS "http://127.0.0.1:3000${path}" >/dev/null
+          done
+
+      - name: Tear Down Docker Compose Stack
+        if: always()
+        run: docker compose down -v

@@ -40,6 +40,9 @@ export function HandbookFigure({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isNativeZoom, setIsNativeZoom] = useState(false);
 
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  const resolvedSrc = src.startsWith('/') ? `${basePath}${src}` : src;
+
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -135,7 +138,7 @@ export function HandbookFigure({
                 className="group relative block w-full cursor-zoom-in overflow-hidden rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 <Image
-                  src={src}
+                  src={resolvedSrc}
                   alt={`Figure ${figureNumber}: ${title} — ${caption}`}
                   width={width}
                   height={height}
@@ -205,7 +208,7 @@ export function HandbookFigure({
                 </button>
 
                 <a
-                  href={src}
+                  href={resolvedSrc}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-border-strong hover:bg-subtle hover:text-ink-primary"
@@ -235,7 +238,7 @@ export function HandbookFigure({
                 }`}
               >
                 <Image
-                  src={src}
+                  src={resolvedSrc}
                   alt={`Figure ${figureNumber}: ${title} — ${caption}`}
                   width={width}
                   height={height}
