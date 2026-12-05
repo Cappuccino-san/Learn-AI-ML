@@ -6,7 +6,7 @@
 # ------------------------------------------------------------------------------
 # Stage 1: Install production & build dependencies
 # ------------------------------------------------------------------------------
-FROM node:22-alpine AS deps
+FROM node:25-alpine AS deps
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -15,7 +15,7 @@ RUN npm ci
 # ------------------------------------------------------------------------------
 # Stage 2: Build standalone Next.js application
 # ------------------------------------------------------------------------------
-FROM node:22-alpine AS builder
+FROM node:25-alpine AS builder
 WORKDIR /app
 
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -28,7 +28,7 @@ RUN npm run build
 # ------------------------------------------------------------------------------
 # Stage 3: Minimal non-root production runtime
 # ------------------------------------------------------------------------------
-FROM node:22-alpine AS runner
+FROM node:25-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
