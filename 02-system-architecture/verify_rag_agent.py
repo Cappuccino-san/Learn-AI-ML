@@ -10,9 +10,9 @@ agent checkpoint recovery.
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict, dataclass, field
 import hashlib
 import json
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -49,7 +49,7 @@ class InMemoryVectorStore:
         allowed_roles: set[str],
     ) -> str:
         combined = "\n".join(chunks)
-        digest = hashlib.sha256(f"{version}:{combined}".encode("utf-8")).hexdigest()
+        digest = hashlib.sha256(f"{version}:{combined}".encode()).hexdigest()
         if self._doc_hashes.get(doc_id) == digest:
             return "unchanged"
 
