@@ -10,7 +10,6 @@ import unittest
 from pathlib import Path
 from types import ModuleType
 
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 HARNESS_SCRIPTS = (

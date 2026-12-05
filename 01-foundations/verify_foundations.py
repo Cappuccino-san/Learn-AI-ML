@@ -17,7 +17,6 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-
 RETRYABLE_HTTP_STATUSES = frozenset({408, 429, 500, 502, 503, 504})
 NON_RETRYABLE_HTTP_STATUSES = frozenset({400, 401, 403, 404, 422})
 
