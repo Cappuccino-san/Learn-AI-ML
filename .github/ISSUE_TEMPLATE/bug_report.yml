@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report incorrect behavior in the web app, curriculum data, or Python harnesses.
+title: "fix(<scope>): <short summary>"
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please search existing issues first and never paste secrets or tokens.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Next.js web app (src/)
+        - Curriculum data / search index
+        - Python verification harnesses (01-05)
+        - Docker / GitHub Pages / CI
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `npm run dev`
+        2. Open `/fine-tuning`
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Node version, Python version, browser"
+    validations:
+      required: true

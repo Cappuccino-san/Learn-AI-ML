@@ -1,0 +1,31 @@
+name: Feature Request
+description: Propose a new curriculum module, simulator, verification check, or tooling improvement.
+title: "feat(<scope>): <short summary>"
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What learner or maintainer problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the change, affected routes/modules, and any data-parity impact (TypeScript ↔ Python).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and the roadmap in README.md.
+          required: true
+        - label: I am willing to open a PR for this.
