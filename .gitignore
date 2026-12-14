@@ -13,9 +13,16 @@
 *.tsbuildinfo
 next-env.d.ts
 
-# Environment & Logs
+# Environment, Secrets & Logs
 .env
-.env*.local
+.env*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+.npmrc
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -30,3 +37,12 @@ __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage/
+
+# Release artifacts
+*.zip
+*.tar.gz
+*.sha256

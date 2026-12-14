@@ -2,6 +2,7 @@
 
 [![CI Pipeline](https://github.com/Cappuccino-san/Learn-AI-ML/actions/workflows/ci.yml/badge.svg)](https://github.com/Cappuccino-san/Learn-AI-ML/actions/workflows/ci.yml)
 [![Deploy to GitHub Pages](https://github.com/Cappuccino-san/Learn-AI-ML/actions/workflows/pages.yml/badge.svg)](https://cappuccino-san.github.io/Learn-AI-ML/)
+[![Release](https://img.shields.io/github/v/release/Cappuccino-san/Learn-AI-ML?sort=semver)](https://github.com/Cappuccino-san/Learn-AI-ML/releases/latest)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-000000.svg?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript 5.8](https://img.shields.io/badge/TypeScript-5.8-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
@@ -14,6 +15,15 @@ An interactive, production-oriented **AI & LLM Engineering Education Center** bu
 > **Live Interactive Platform (GitHub Pages):** [https://cappuccino-san.github.io/Learn-AI-ML/](https://cappuccino-san.github.io/Learn-AI-ML/)
 >
 > *"An LLM is just one core component of an AI application, not the application itself."*
+
+## Key Features
+
+- **6 interactive routes** — roadmap, system architecture, fine-tuning, cloud, and portfolio modules with light/dark theme.
+- **Pre-Training Diagnostic Gate** simulator and **10 fine-tuning methods** mapped across three structural dimensions.
+- **Cross-cloud service map** — 93 services with 100% AWS / Azure / GCP parity.
+- **150+ item global search** across modules, methods, gates, services, and handbook figures.
+- **5 stdlib-only Python harnesses** enforcing the same invariants as the TypeScript suite.
+- **Dual deployment** — non-root Docker standalone image and GitHub Pages static export.
 
 ---
 
@@ -171,6 +181,24 @@ Learn-AI-ML is open-source software maintained under the following repository st
 - [SECURITY.md](SECURITY.md): Coordinated vulnerability disclosure policy, supported versions, and response SLAs.
 - [CONTRIBUTING.md](CONTRIBUTING.md): Prerequisites, local dev/test/lint commands, curriculum parity rules, and PR conventions.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): Contributor Covenant v2.1 community standards.
-- [Issue Templates](.github/ISSUE_TEMPLATE/): Structured [Bug Report](.github/ISSUE_TEMPLATE/bug_report.md) and [Feature Request](.github/ISSUE_TEMPLATE/feature_request.md) templates.
-- [Pull Request Template](.github/pull_request_template.md): Multi-stack verification table and security/parity checklist.
-- [Dependabot Configuration](.github/dependabot.yml): Automated weekly security and dependency updates across `npm`, `github-actions`, and `docker`.
+- [Issue Templates](.github/ISSUE_TEMPLATE/): Structured [Bug Report](.github/ISSUE_TEMPLATE/bug_report.yml) and [Feature Request](.github/ISSUE_TEMPLATE/feature_request.yml) issue forms.
+- [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md): Summary, changes, multi-stack verification table, and checklist.
+- [Dependabot Configuration](.github/dependabot.yml): Weekly grouped minor/patch updates across `npm`, `github-actions`, and `docker`.
+
+---
+
+## Latest Release — v1.0.0
+
+- First stable release of the AI & LLM Engineering Education Center (6 routes, 5 Python harnesses).
+- Defense-in-depth CI: gitleaks, ruff + pytest (3.11/3.12), tsc, Node tests, Next.js build, Docker smoke test.
+- Governance overhaul: issue forms, PR template, grouped Dependabot, conventional-commit workflow.
+
+See [Releases](https://github.com/Cappuccino-san/Learn-AI-ML/releases) for archives and SHA-256 checksums.
+
+## Roadmap
+
+- [ ] Interactive RAG pipeline playground with offline embeddings.
+- [ ] Evaluation module (LLM-as-judge, regression suites, guardrails).
+- [ ] Progress tracking with local persistence and module quizzes.
+- [ ] Accessibility audit (WCAG 2.2 AA) and Lighthouse budgets in CI.
+- [ ] Expanded cost-modeling simulator for inference and fine-tuning.

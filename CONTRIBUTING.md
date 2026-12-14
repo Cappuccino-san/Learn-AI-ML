@@ -85,12 +85,15 @@ ruff check 01-foundations 02-system-architecture 03-model-adaptation 04-cloud-in
 
 ## Pull Request Guidelines
 
-1. **Branch Naming**:
-   - `feat/<description>` for new curriculum modules, simulators, or labs
-   - `fix/<description>` for bug fixes or data corrections
-   - `chore/<description>` for CI, Docker, dependencies, or documentation
-2. **Commit Messages**:
-   - Use Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
+1. **Branch Naming** (always branch off an up-to-date `main`):
+   - `feat/<topic>` for new curriculum modules, simulators, or labs
+   - `fix/<topic>` for bug fixes or data corrections
+   - `chore/<topic>` for CI, Docker, dependencies, or tooling
+   - `docs/<topic>` for documentation-only changes
+2. **Commit Messages** — [Conventional Commits](https://www.conventionalcommits.org/):
+   - Format: `<type>(<scope>): <imperative summary>` (e.g. `feat(fine-tuning): add QLoRA gate scenario`).
+   - Types: `feat`, `fix`, `chore`, `docs`, `test`, `refactor`, `ci`, `perf`.
+   - PRs are squash-merged; the PR title must follow the same format.
 3. **Verification**:
    - Ensure `npm run typecheck`, `npm test`, `npm run build`, and `pytest -v` all exit `0`.
-   - Complete the checklist in [`.github/pull_request_template.md`](.github/pull_request_template.md).
+   - Complete the checklist in [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
