@@ -11,14 +11,14 @@
     "test": "tsc -p tsconfig.test.json && node --test .test-dist/tests/*.test.js"
   },
   "dependencies": {
-    "lucide-react": "^1.90.0",
+    "lucide-react": "^1.94.0",
     "next": "^15.5.29",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.7.1",
     "postcss": "^8.5.35",
